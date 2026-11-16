@@ -398,3 +398,27 @@ body.in-prova .tabs,body.in-prova .jfab,body.mnav-open .tabs,body.mnav-open .jfa
 @keyframes lgD{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @keyframes lgSw{0%{opacity:0;stroke-dashoffset:1}15%{opacity:1}85%{opacity:1}100%{opacity:0;stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.lanim .lh,.lanim .ld,.lanim .lsw{animation:none!important}}
+
+/* Prova la tua casa: pannello di comando che sale dal basso su cellulare e tablet */
+.sheet,.sh-fab{display:none}
+@media (max-width:1100px){
+body.sheet-open #prova .stage-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+body.sheet-open #prova .stage-bar .chip{white-space:nowrap;flex:none}
+.sh-fab{display:inline-flex;align-items:center;gap:8px;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:25;border:0;border-radius:999px;padding:13px 22px;background:var(--or);color:#1a0d02;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 14px 30px -10px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.sh-fab span{font-size:11px}
+body.sh-zona:not(.sheet-open):not(:has(#cookie:not([hidden]))) .sh-fab{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.sheet{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--sh,48vh);background:#0B1A33;border-top:1px solid var(--b1);border-radius:22px 22px 0 0;box-shadow:0 -20px 50px -10px rgba(0,0,0,.75);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+.sheet[hidden]{display:none}
+.sheet.su{transform:none}
+.sh-top{position:relative;display:flex;align-items:center;justify-content:space-between;padding:16px 16px 8px;touch-action:none}
+.sh-grab{position:absolute;top:6px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:rgba(255,255,255,.25)}
+.sh-top b{color:var(--t1);font-size:16px;font-weight:600}
+.sh-x{border:1px solid var(--b1);background:var(--s1);color:var(--t1);border-radius:999px;padding:8px 14px;font-size:14px}
+.sh-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 12px 12px}
+.sheet .screen{background:none;border-radius:0}
+.sheet .sbar,.sheet .dhead,.sheet .ora,.sheet #giorno{display:none}
+.sheet .dbody{display:flex;flex-direction:column;gap:10px;padding:0}
+.sheet .sc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sheet .tl{max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.sheet,.sh-fab{transition:none}}
