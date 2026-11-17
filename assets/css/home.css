@@ -430,3 +430,6 @@ body.sh-zona:not(.sheet-open):not(:has(#cookie:not([hidden]))) .sh-fab{opacity:1
 .cfg.tablet .stage{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:80px;z-index:4;height:var(--sth);min-height:0;box-shadow:0 22px 34px -14px rgba(0,0,0,.75)}
 .cfg.tablet .device{grid-column:2;grid-row:2}
 }
+
+/* nome del servizio sul prezzo */
+.pcard .pname{font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--or);margin-bottom:8px}
